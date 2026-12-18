@@ -24,7 +24,7 @@ for name in Path('PretrainedLoafs').iterdir():
 # Use the following line to name your Loaf
 name = "Default"
 
-GAMMA = 0.99
+GAMMA = 1
 BATCH_SIZE = 32
 BUFFER_SIZE = 5000
 MIN_REPLAY_SIZE = 100
@@ -35,7 +35,7 @@ TARGET_UPDATE_FREQUENCY = 200
 STEPS = 20000
 
 class DQNetwork(nn.Module):
-    def __init__(self, loaf, state_dim, n_actions, hidden=128):
+    def __init__(self, loaf, n_actions, state_dim = 10, hidden=128):
         """
         DQNetwork is a Neural Network with four fully-connected layers and uses ReLU as the activation function
         for the middle layers (https://docs.pytorch.org/docs/2.12/generated/torch.nn.ReLU.html). nn.sequential
@@ -94,8 +94,8 @@ if __name__ == "__main__":
     estimate of the Q-function, and one to keep fixed for many episodes at a time. This fixed network is used
     during policy evaluation as a stationary target for approximating the value of the next state.
     """
-    online_net = DQNetwork(your_loaf, 10, len(your_loaf.action_space))
-    target_net = DQNetwork(your_loaf, 10, len(your_loaf.action_space))
+    online_net = DQNetwork(your_loaf, len(your_loaf.action_space))
+    target_net = DQNetwork(your_loaf, len(your_loaf.action_space))
     target_net.load_state_dict(online_net.state_dict())
 
     """
